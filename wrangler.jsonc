@@ -3,5 +3,12 @@
   "compatibility_date": "2026-12-10",
   "assets": {
     "directory": "./public"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "dsmc-enhance-db",
+      "database_id": "00192415-4e71-4a92-b010-837fa0779e8a"
+    }
+  ]
 }
