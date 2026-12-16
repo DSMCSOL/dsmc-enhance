@@ -1,8 +1,10 @@
 {
   "name": "dsmc-enhance",
+  "main": "worker.js",
   "compatibility_date": "2026-12-10",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "d1_databases": [
     {
