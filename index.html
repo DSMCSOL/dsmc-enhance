@@ -1,0 +1,589 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>THE GLOBAL SHIT PROJECT | $DSMC</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  background: #050505;
+  color: #baff00;
+  font-family: monospace;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+}
+
+.space {
+  position: absolute;
+  inset: 0;
+  background: url("space.png") center / cover no-repeat;
+}
+
+.terrain {
+  position: absolute;
+  inset: 0;
+  background: url("moon.png") center bottom / cover no-repeat;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 23%,
+    black 53%
+  );
+}
+
+.logo {
+  position: absolute;
+  top: 5%;
+  left: 4%;
+  width: 40%;
+  z-index: 10;
+  filter: drop-shadow(0 0 10px #9cff0055);
+}
+
+.counter {
+  position: absolute;
+  top: 5%;
+  right: 4%;
+  padding: 12px 20px;
+  border: 2px solid #baff00;
+  border-radius: 8px;
+  background: #050900d9;
+  text-align: center;
+  box-shadow: 0 0 18px #aaff0066;
+  z-index: 10;
+}
+
+.counter-label {
+  font-size: clamp(10px, 1.5vw, 22px);
+  color: white;
+  letter-spacing: 2px;
+}
+
+.count {
+  font-size: clamp(25px, 4vw, 65px);
+  font-weight: 900;
+  text-shadow: 0 0 12px #baff00;
+}
+
+.dog {
+  position: absolute;
+  left: 3%;
+  bottom: 9%;
+  width: 29%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.pile {
+  position: absolute;
+  left: 59%;
+  bottom: 23%;
+  width: 26%;
+  transform: translateX(-50%);
+  transform-origin: center bottom;
+  transition: width 1.5s cubic-bezier(.2,.8,.2,1);
+  cursor: pointer;
+  z-index: 4;
+  border: 0;
+  background: none;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.pile img {
+  display: block;
+  width: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 8px #0008);
+}
+
+.pile:active {
+  filter: brightness(1.25);
+}
+
+.pile:focus-visible {
+  outline: 3px solid #baff00;
+}
+
+.steam {
+  position: absolute;
+  left: 35%;
+  bottom: 90%;
+  width: 30%;
+  height: 65%;
+  pointer-events: none;
+}
+
+.steam span {
+  position: absolute;
+  bottom: 0;
+  width: 35%;
+  height: 90%;
+  border-radius: 50%;
+  background: linear-gradient(
+    transparent,
+    #c9b9a955,
+    transparent
+  );
+  filter: blur(12px);
+  animation: rise 4s infinite linear;
+}
+
+.steam span:nth-child(2) {
+  left: 30%;
+  animation-delay: -1.4s;
+}
+
+.steam span:nth-child(3) {
+  left: 60%;
+  animation-delay: -2.8s;
+}
+
+@keyframes rise {
+  0% {
+    transform: translateY(20%) scale(.4);
+    opacity: 0;
+  }
+  30% {
+    opacity: .65;
+  }
+  100% {
+    transform: translateY(-100%) scale(1.8);
+    opacity: 0;
+  }
+}
+
+.instruction {
+  position: absolute;
+  bottom: 5%;
+  left: 30%;
+  right: 3%;
+  font-family: Impact, fantasy;
+  font-style: italic;
+  font-size: clamp(26px, 5vw, 80px);
+  text-align: center;
+  text-shadow: 3px 3px #182600, 0 0 15px #aaff00;
+  z-index: 10;
+  pointer-events: none;
+  animation: flicker 3s infinite;
+}
+
+@keyframes flicker {
+  0%, 94%, 100% { opacity: 1; }
+  95% { opacity: .45; }
+  97% { opacity: .8; }
+}
+
+.scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    transparent 2px,
+    #0005 3px,
+    #0005 4px
+  );
+  z-index: 20;
+  pointer-events: none;
+}
+
+.tracking {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  overflow: hidden;
+  box-shadow: inset 0 0 45px #000;
+}
+
+.tracking::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: #ffffff18;
+  animation: tracking 8s linear infinite;
+}
+
+@keyframes tracking {
+  from { top: -10%; }
+  to { top: 110%; }
+}
+
+.test-label {
+  position: absolute;
+  bottom: 1%;
+  left: 2%;
+  font-size: 10px;
+  color: #fff9;
+  z-index: 25;
+}
+
+.shake {
+  animation: shake .5s linear;
+}
+
+@keyframes shake {
+  0%,100% { transform: translate(0); }
+  20% { transform: translate(-5px,2px); }
+  40% { transform: translate(5px,-3px); }
+  60% { transform: translate(-3px,-2px); }
+  80% { transform: translate(3px,2px); }
+}
+
+.flash {
+  position: absolute;
+  inset: 0;
+  background: #baff00;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+
+.flash.active {
+  animation: flash .65s ease-out;
+}
+
+@keyframes flash {
+  0% { opacity: .65; }
+  100% { opacity: 0; }
+}
+
+.modal {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #000b;
+  z-index: 40;
+  padding: 20px;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.panel {
+  width: min(100%, 460px);
+  background: #080d02;
+  border: 2px solid #baff00;
+  border-radius: 10px;
+  box-shadow: 0 0 35px #aaff0055;
+  padding: 28px;
+  text-align: center;
+}
+
+.panel h1 {
+  font-size: 25px;
+  text-shadow: 0 0 10px #baff0066;
+}
+
+.panel p {
+  color: #eee;
+  line-height: 1.6;
+}
+
+.panel button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #baff00;
+  color: #000;
+  border: 0;
+  border-radius: 5px;
+  font: bold 15px monospace;
+  cursor: pointer;
+}
+
+.panel .secondary {
+  background: transparent;
+  border: 1px solid #baff00;
+  color: #baff00;
+}
+
+@media (orientation: portrait) {
+  .logo {
+    width: 88%;
+    left: 6%;
+    top: 5%;
+  }
+
+  .counter {
+    top: 23%;
+    left: 12%;
+    right: 12%;
+  }
+
+  .count {
+    font-size: 38px;
+  }
+
+  .space {
+    background-size: auto 100%;
+    background-position: 40% center;
+  }
+
+  .terrain {
+    background-size: auto 75%;
+    background-position: 55% bottom;
+    mask-image: linear-gradient(
+      transparent 30%,
+      black 65%
+    );
+  }
+
+  .dog {
+    width: 43%;
+    left: 1%;
+    bottom: 17%;
+  }
+
+  .pile {
+    left: 65%;
+    bottom: 25%;
+    width: 43%;
+  }
+
+  .instruction {
+    left: 3%;
+    right: 3%;
+    bottom: 8%;
+    font-size: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="scene" id="scene">
+
+  <div class="space"></div>
+  <div class="terrain"></div>
+
+  <img class="logo" src="logo.png"
+       alt="Dog Shit Moon Coin">
+
+  <div class="counter">
+    <div class="counter-label">
+      GLOBAL CONTRIBUTORS
+    </div>
+    <div class="count" id="count">000,000,000</div>
+  </div>
+
+  <img class="dog" src="dog.png"
+       alt="Astronaut Shiba Inu">
+
+  <button class="pile" id="pile"
+          aria-label="Enhance the shit">
+    <div class="steam">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <img src="shit.png" alt="Pile of dog shit">
+  </button>
+
+  <div class="instruction" id="instruction">
+    TOUCH THE SHIT.
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="tracking"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="test-label">
+    DSMC // VISUAL TEST MODE
+  </div>
+
+  <div class="modal" id="confirmModal"
+       role="dialog" aria-modal="true"
+       aria-labelledby="confirmTitle">
+    <div class="panel">
+      <h1 id="confirmTitle">ENHANCE THE SHIT?</h1>
+      <p>One person. One contribution.<br>
+      One massive pile of dog shit.</p>
+      <p>Visual test only. X authentication
+      is not connected yet.</p>
+      <button id="confirmButton">
+        TEST CONTRIBUTION
+      </button>
+      <button class="secondary" id="cancelButton">
+        CANCEL
+      </button>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal"
+       role="dialog" aria-modal="true"
+       aria-labelledby="successTitle">
+    <div class="panel">
+      <h1 id="successTitle">
+        SHIT SUCCESSFULLY ENHANCED
+      </h1>
+      <p>Thank you for supporting
+      Dog Shit Moon Coin.</p>
+      <p>You've completed the visual test.</p>
+      <button id="closeButton">
+        RETURN TO THE MOON
+      </button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+const pile = document.getElementById("pile");
+const count = document.getElementById("count");
+const scene = document.getElementById("scene");
+const flash = document.getElementById("flash");
+const instruction = document.getElementById("instruction");
+
+const confirmModal =
+  document.getElementById("confirmModal");
+
+const successModal =
+  document.getElementById("successModal");
+
+let contributed = false;
+let total = 0;
+
+function updateCount() {
+  count.textContent = String(total)
+    .padStart(9, "0")
+    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+
+function updateSize() {
+  const portrait = window.matchMedia(
+    "(orientation: portrait)"
+  ).matches;
+
+  const base = portrait ? 43 : 26;
+  const growth = 1 + Math.log1p(total) * 0.65;
+
+  pile.style.width = (base * growth) + "%";
+}
+
+function playSound() {
+  try {
+    const AudioContext =
+      window.AudioContext || window.webkitAudioContext;
+
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+
+    oscillator.type = "sawtooth";
+    oscillator.frequency.setValueAtTime(
+      95, audio.currentTime
+    );
+    oscillator.frequency.exponentialRampToValueAtTime(
+      30, audio.currentTime + 0.4
+    );
+
+    gain.gain.setValueAtTime(
+      0.12, audio.currentTime
+    );
+    gain.gain.exponentialRampToValueAtTime(
+      0.001, audio.currentTime + 0.5
+    );
+
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.5);
+    oscillator.onended = () => audio.close();
+  } catch (error) {}
+}
+
+pile.addEventListener("click", () => {
+  if (contributed) {
+    successModal.classList.add("open");
+  } else {
+    confirmModal.classList.add("open");
+  }
+});
+
+document.getElementById("cancelButton")
+.addEventListener("click", () => {
+  confirmModal.classList.remove("open");
+});
+
+document.getElementById("confirmButton")
+.addEventListener("click", () => {
+  if (contributed) return;
+
+  contributed = true;
+  total += 1;
+
+  confirmModal.classList.remove("open");
+
+  updateCount();
+  updateSize();
+  playSound();
+
+  scene.classList.add("shake");
+  flash.classList.add("active");
+
+  instruction.textContent = "SHIT ENHANCED.";
+
+  setTimeout(() => {
+    scene.classList.remove("shake");
+    flash.classList.remove("active");
+  }, 700);
+
+  setTimeout(() => {
+    successModal.classList.add("open");
+  }, 1700);
+});
+
+document.getElementById("closeButton")
+.addEventListener("click", () => {
+  successModal.classList.remove("open");
+});
+
+window.addEventListener("resize", updateSize);
+
+updateCount();
+updateSize();
+</script>
+
+</body>
+</html>
