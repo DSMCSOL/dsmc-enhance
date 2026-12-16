@@ -32,6 +32,46 @@ export default {
     const url = new URL(request.url);
 
     try {
+
+      if (
+        url.pathname === "/share" ||
+        url.pathname === "/share.html"
+      ) {
+        const assetURL = new URL(
+          "/share.html", BASE
+        );
+
+        const asset = await env.ASSETS.fetch(
+          new Request(assetURL.toString())
+        );
+
+        if (!asset.ok) {
+          return asset;
+        }
+
+        const headers = new Headers(asset.headers);
+
+        headers.set(
+          "Content-Type",
+          "text/html; charset=UTF-8"
+        );
+
+        headers.set(
+          "Content-Disposition",
+          "inline"
+        );
+
+        headers.set(
+          "Cache-Control",
+          "no-store"
+        );
+
+        return new Response(asset.body, {
+          status: asset.status,
+          headers
+        });
+      }
+
       if (url.pathname === "/api/stats") {
         const row = await env.DB.prepare(
           "SELECT COUNT(*) AS total FROM contributors"
