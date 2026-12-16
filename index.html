@@ -6,13 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <title>THE GLOBAL SHIT PROJECT | $DSMC</title>
-
 <style>
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
-
 html, body {
   margin: 0;
   width: 100%;
@@ -22,14 +20,12 @@ html, body {
   font-family: monospace;
   overflow-x: hidden;
 }
-
 body {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100dvh;
 }
-
 .scene {
   position: relative;
   width: 100%;
@@ -38,25 +34,17 @@ body {
   isolation: isolate;
   background: #000;
 }
-
 .space {
   position: absolute;
   inset: 0;
   background: url("space.png") center / cover no-repeat;
 }
-
 .terrain {
   position: absolute;
   inset: 0;
   background: url("moon.png") center bottom / cover no-repeat;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 23%,
-    black 53%
-  );
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 23%, black 53%);
 }
-
 .logo {
   position: absolute;
   top: 5%;
@@ -65,7 +53,6 @@ body {
   z-index: 10;
   filter: drop-shadow(0 0 10px #9cff0055);
 }
-
 .counter {
   position: absolute;
   top: 5%;
@@ -78,19 +65,16 @@ body {
   box-shadow: 0 0 18px #aaff0066;
   z-index: 10;
 }
-
 .counter-label {
   font-size: clamp(10px, 1.5vw, 22px);
   color: white;
   letter-spacing: 2px;
 }
-
 .count {
   font-size: clamp(25px, 4vw, 65px);
   font-weight: 900;
   text-shadow: 0 0 12px #baff00;
 }
-
 .dog {
   position: absolute;
   left: 3%;
@@ -99,7 +83,6 @@ body {
   z-index: 3;
   pointer-events: none;
 }
-
 .pile {
   position: absolute;
   left: 59%;
@@ -115,22 +98,18 @@ body {
   padding: 0;
   touch-action: manipulation;
 }
-
 .pile img {
   display: block;
   width: 100%;
   pointer-events: none;
   filter: drop-shadow(0 12px 8px #0008);
 }
-
 .pile:active {
   filter: brightness(1.25);
 }
-
 .pile:focus-visible {
   outline: 3px solid #baff00;
 }
-
 .steam {
   position: absolute;
   left: 35%;
@@ -139,46 +118,29 @@ body {
   height: 65%;
   pointer-events: none;
 }
-
 .steam span {
   position: absolute;
   bottom: 0;
   width: 35%;
   height: 90%;
   border-radius: 50%;
-  background: linear-gradient(
-    transparent,
-    #c9b9a955,
-    transparent
-  );
+  background: linear-gradient(transparent,#c9b9a955,transparent);
   filter: blur(12px);
   animation: rise 4s infinite linear;
 }
-
 .steam span:nth-child(2) {
   left: 30%;
   animation-delay: -1.4s;
 }
-
 .steam span:nth-child(3) {
   left: 60%;
   animation-delay: -2.8s;
 }
-
 @keyframes rise {
-  0% {
-    transform: translateY(20%) scale(.4);
-    opacity: 0;
-  }
-  30% {
-    opacity: .65;
-  }
-  100% {
-    transform: translateY(-100%) scale(1.8);
-    opacity: 0;
-  }
+  0% { transform: translateY(20%) scale(.4); opacity: 0; }
+  30% { opacity: .65; }
+  100% { transform: translateY(-100%) scale(1.8); opacity: 0; }
 }
-
 .instruction {
   position: absolute;
   bottom: 5%;
@@ -193,26 +155,18 @@ body {
   pointer-events: none;
   animation: flicker 3s infinite;
 }
-
 @keyframes flicker {
-  0%, 94%, 100% { opacity: 1; }
+  0%,94%,100% { opacity: 1; }
   95% { opacity: .45; }
   97% { opacity: .8; }
 }
-
 .scanlines {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    transparent 0px,
-    transparent 2px,
-    #0005 3px,
-    #0005 4px
-  );
+  background: repeating-linear-gradient(transparent 0px,transparent 2px,#0005 3px,#0005 4px);
   z-index: 20;
   pointer-events: none;
 }
-
 .tracking {
   position: absolute;
   inset: 0;
@@ -221,7 +175,6 @@ body {
   overflow: hidden;
   box-shadow: inset 0 0 45px #000;
 }
-
 .tracking::after {
   content: "";
   position: absolute;
@@ -231,13 +184,11 @@ body {
   background: #ffffff18;
   animation: tracking 8s linear infinite;
 }
-
 @keyframes tracking {
   from { top: -10%; }
   to { top: 110%; }
 }
-
-.test-label {
+.live-label {
   position: absolute;
   bottom: 1%;
   left: 2%;
@@ -245,11 +196,9 @@ body {
   color: #fff9;
   z-index: 25;
 }
-
 .shake {
   animation: shake .5s linear;
 }
-
 @keyframes shake {
   0%,100% { transform: translate(0); }
   20% { transform: translate(-5px,2px); }
@@ -257,7 +206,6 @@ body {
   60% { transform: translate(-3px,-2px); }
   80% { transform: translate(3px,2px); }
 }
-
 .flash {
   position: absolute;
   inset: 0;
@@ -266,16 +214,13 @@ body {
   pointer-events: none;
   z-index: 30;
 }
-
 .flash.active {
   animation: flash .65s ease-out;
 }
-
 @keyframes flash {
   0% { opacity: .65; }
   100% { opacity: 0; }
 }
-
 .modal {
   position: absolute;
   inset: 0;
@@ -286,13 +231,11 @@ body {
   z-index: 40;
   padding: 20px;
 }
-
 .modal.open {
   display: flex;
 }
-
 .panel {
-  width: min(100%, 460px);
+  width: min(100%,460px);
   background: #080d02;
   border: 2px solid #baff00;
   border-radius: 10px;
@@ -300,17 +243,14 @@ body {
   padding: 28px;
   text-align: center;
 }
-
 .panel h1 {
   font-size: 25px;
   text-shadow: 0 0 10px #baff0066;
 }
-
 .panel p {
   color: #eee;
   line-height: 1.6;
 }
-
 .panel button {
   width: 100%;
   margin-top: 12px;
@@ -322,56 +262,44 @@ body {
   font: bold 15px monospace;
   cursor: pointer;
 }
-
 .panel .secondary {
   background: transparent;
   border: 1px solid #baff00;
   color: #baff00;
 }
-
 @media (orientation: portrait) {
   .logo {
     width: 88%;
     left: 6%;
     top: 5%;
   }
-
   .counter {
     top: 23%;
     left: 12%;
     right: 12%;
   }
-
   .count {
-    font-size: 38px;
+    font-size: clamp(20px,8vw,38px);
   }
-
   .space {
     background-size: auto 100%;
     background-position: 40% center;
   }
-
   .terrain {
     background-size: auto 75%;
     background-position: 55% bottom;
-    mask-image: linear-gradient(
-      transparent 30%,
-      black 65%
-    );
+    mask-image: linear-gradient(transparent 30%,black 65%);
   }
-
   .dog {
     width: 43%;
     left: 1%;
     bottom: 17%;
   }
-
   .pile {
     left: 65%;
     bottom: 25%;
     width: 43%;
   }
-
   .instruction {
     left: 3%;
     right: 3%;
@@ -379,7 +307,6 @@ body {
     font-size: 42px;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -388,11 +315,8 @@ body {
 }
 </style>
 </head>
-
 <body>
-
 <main class="scene" id="scene">
-
   <div class="space"></div>
   <div class="terrain"></div>
 
@@ -403,7 +327,7 @@ body {
     <div class="counter-label">
       GLOBAL CONTRIBUTORS
     </div>
-    <div class="count" id="count">000,000,000</div>
+    <div class="count" id="count">---</div>
   </div>
 
   <img class="dog" src="dog.png"
@@ -427,8 +351,8 @@ body {
   <div class="tracking"></div>
   <div class="flash" id="flash"></div>
 
-  <div class="test-label">
-    DSMC // VISUAL TEST MODE
+  <div class="live-label" id="status">
+    DSMC // CONNECTING
   </div>
 
   <div class="modal" id="confirmModal"
@@ -436,12 +360,15 @@ body {
        aria-labelledby="confirmTitle">
     <div class="panel">
       <h1 id="confirmTitle">ENHANCE THE SHIT?</h1>
-      <p>One person. One contribution.<br>
+      <p>One X account. One contribution.<br>
       One massive pile of dog shit.</p>
-      <p>Visual test only. X authentication
-      is not connected yet.</p>
+      <p>Authorize with X to permanently enhance
+      the global pile. No wallet or payment required
+      from contributors.</p>
+      <p>We store your X account ID and contribution
+      time to prevent duplicate contributions.</p>
       <button id="confirmButton">
-        TEST CONTRIBUTION
+        AUTHORIZE WITH X
       </button>
       <button class="secondary" id="cancelButton">
         CANCEL
@@ -456,15 +383,17 @@ body {
       <h1 id="successTitle">
         SHIT SUCCESSFULLY ENHANCED
       </h1>
-      <p>Thank you for supporting
-      Dog Shit Moon Coin.</p>
-      <p>You've completed the visual test.</p>
+      <p id="successMessage">
+        Your contribution has been added
+        to the global pile.
+      </p>
+      <p>Come back anytime to see how big
+      the shit has grown.</p>
       <button id="closeButton">
         RETURN TO THE MOON
       </button>
     </div>
   </div>
-
 </main>
 
 <script>
@@ -473,31 +402,70 @@ const count = document.getElementById("count");
 const scene = document.getElementById("scene");
 const flash = document.getElementById("flash");
 const instruction = document.getElementById("instruction");
+const status = document.getElementById("status");
+const confirmModal = document.getElementById("confirmModal");
+const successModal = document.getElementById("successModal");
+const successTitle = document.getElementById("successTitle");
+const successMessage = document.getElementById("successMessage");
+const confirmButton = document.getElementById("confirmButton");
 
-const confirmModal =
-  document.getElementById("confirmModal");
-
-const successModal =
-  document.getElementById("successModal");
-
-let contributed = false;
-let total = 0;
+let total = null;
+let loading = false;
 
 function updateCount() {
+  if (total === null) return;
   count.textContent = String(total)
-    .padStart(9, "0")
-    .replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    .padStart(9,"0")
+    .replace(/\B(?=(\d{3})+(?!\d))/g,",");
 }
 
-function updateSize() {
+function updateSize(value = total) {
   const portrait = window.matchMedia(
     "(orientation: portrait)"
   ).matches;
 
   const base = portrait ? 43 : 26;
-  const growth = 1 + Math.log1p(total) * 0.65;
+  const maximum = portrait ? 69 : 78;
+  const n = Math.max(0, value || 0);
 
-  pile.style.width = (base * growth) + "%";
+  const growth = 1 - Math.exp(
+    -Math.log1p(n) * 0.12
+  );
+
+  const width = base + (maximum - base) * growth;
+  pile.style.width = width + "%";
+}
+
+async function refreshStats() {
+  if (loading) return false;
+  loading = true;
+
+  try {
+    const response = await fetch("/api/stats", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw new Error("Stats unavailable");
+
+    const data = await response.json();
+
+    if (!Number.isSafeInteger(data.total) || data.total < 0) {
+      throw new Error("Invalid count");
+    }
+
+    total = data.total;
+    updateCount();
+    updateSize();
+
+    status.textContent = "DSMC // LIVE GLOBAL FEED";
+    return true;
+
+  } catch (error) {
+    status.textContent = "DSMC // RECONNECTING";
+    return false;
+  } finally {
+    loading = false;
+  }
 }
 
 function playSound() {
@@ -511,17 +479,17 @@ function playSound() {
 
     oscillator.type = "sawtooth";
     oscillator.frequency.setValueAtTime(
-      95, audio.currentTime
+      95,audio.currentTime
     );
     oscillator.frequency.exponentialRampToValueAtTime(
-      30, audio.currentTime + 0.4
+      30,audio.currentTime + 0.4
     );
 
     gain.gain.setValueAtTime(
-      0.12, audio.currentTime
+      0.12,audio.currentTime
     );
     gain.gain.exponentialRampToValueAtTime(
-      0.001, audio.currentTime + 0.5
+      0.001,audio.currentTime + 0.5
     );
 
     oscillator.connect(gain);
@@ -533,12 +501,19 @@ function playSound() {
   } catch (error) {}
 }
 
+function enhancementEffect() {
+  scene.classList.add("shake");
+  flash.classList.add("active");
+  instruction.textContent = "SHIT ENHANCED.";
+
+  setTimeout(() => {
+    scene.classList.remove("shake");
+    flash.classList.remove("active");
+  },700);
+}
+
 pile.addEventListener("click", () => {
-  if (contributed) {
-    successModal.classList.add("open");
-  } else {
-    confirmModal.classList.add("open");
-  }
+  confirmModal.classList.add("open");
 });
 
 document.getElementById("cancelButton")
@@ -546,44 +521,82 @@ document.getElementById("cancelButton")
   confirmModal.classList.remove("open");
 });
 
-document.getElementById("confirmButton")
-.addEventListener("click", () => {
-  if (contributed) return;
-
-  contributed = true;
-  total += 1;
-
-  confirmModal.classList.remove("open");
-
-  updateCount();
-  updateSize();
-  playSound();
-
-  scene.classList.add("shake");
-  flash.classList.add("active");
-
-  instruction.textContent = "SHIT ENHANCED.";
-
-  setTimeout(() => {
-    scene.classList.remove("shake");
-    flash.classList.remove("active");
-  }, 700);
-
-  setTimeout(() => {
-    successModal.classList.add("open");
-  }, 1700);
+confirmButton.addEventListener("click", () => {
+  confirmButton.disabled = true;
+  confirmButton.textContent = "CONNECTING TO X...";
+  window.location.assign("/auth/login");
 });
 
 document.getElementById("closeButton")
 .addEventListener("click", () => {
   successModal.classList.remove("open");
+  instruction.textContent = "TOUCH THE SHIT.";
+  playSound();
+  refreshStats();
 });
 
-window.addEventListener("resize", updateSize);
+window.addEventListener("resize", () => {
+  updateSize();
+});
 
-updateCount();
-updateSize();
+window.addEventListener("pageshow", () => {
+  confirmButton.disabled = false;
+  confirmButton.textContent = "AUTHORIZE WITH X";
+  refreshStats();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) refreshStats();
+});
+
+async function initialize() {
+  const url = new URL(window.location.href);
+  const result = url.searchParams.get("result");
+
+  await refreshStats();
+
+  if (result === "enhanced") {
+    if (total !== null && total > 0) {
+      updateSize(total - 1);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => updateSize());
+      });
+    }
+
+    enhancementEffect();
+
+    successTitle.textContent =
+      "SHIT SUCCESSFULLY ENHANCED";
+
+    successMessage.textContent =
+      "Your contribution has been permanently added to the global pile.";
+
+    setTimeout(() => {
+      successModal.classList.add("open");
+    },1700);
+
+  } else if (result === "already") {
+    successTitle.textContent =
+      "YOU ALREADY ENHANCED THE SHIT.";
+
+    successMessage.textContent =
+      "Your contribution is already part of the global pile.";
+
+    successModal.classList.add("open");
+  }
+
+  if (result) {
+    url.searchParams.delete("result");
+    history.replaceState(null,"",url.pathname + url.search);
+  }
+
+  setInterval(() => {
+    if (!document.hidden) refreshStats();
+  },15000);
+}
+
+initialize();
 </script>
-
 </body>
 </html>
+
