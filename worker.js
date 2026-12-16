@@ -27,6 +27,84 @@ function json(data, status = 200) {
   });
 }
 
+function sharePage() {
+  return new Response(`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE GLOBAL SHIT PROJECT | $DSMC</title>
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@DogShitMoonCoin">
+<meta name="twitter:title" content="THE GLOBAL SHIT PROJECT">
+<meta name="twitter:description" content="One X account. One contribution. One massive pile of dog shit.">
+<meta name="twitter:image" content="${BASE}/card.png">
+<meta name="twitter:image:alt" content="TOUCH THE SHIT.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="THE GLOBAL SHIT PROJECT">
+<meta property="og:description" content="One X account. One contribution. One massive pile of dog shit.">
+<meta property="og:url" content="${BASE}/share">
+<meta property="og:image" content="${BASE}/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #050505;
+  color: #baff00;
+  font-family: monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+main {
+  width: 100%;
+  max-width: 1200px;
+  text-align: center;
+}
+img {
+  display: block;
+  width: 100%;
+}
+a {
+  color: #baff00;
+  text-decoration: none;
+}
+p {
+  font-weight: bold;
+  font-size: 22px;
+}
+</style>
+</head>
+<body>
+<main>
+<a href="${BASE}/">
+<img src="${BASE}/card.png" alt="TOUCH THE SHIT.">
+<p>ENTER THE GLOBAL SHIT PROJECT</p>
+</a>
+</main>
+
+<script>
+window.location.replace("${BASE}/");
+</script>
+</body>
+</html>`, {
+    status: 200,
+    headers: {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Content-Disposition": "inline",
+      "Cache-Control": "no-store"
+    }
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -37,39 +115,7 @@ export default {
         url.pathname === "/share" ||
         url.pathname === "/share.html"
       ) {
-        const assetURL = new URL(
-          "/share.html", BASE
-        );
-
-        const asset = await env.ASSETS.fetch(
-          new Request(assetURL.toString())
-        );
-
-        if (!asset.ok) {
-          return asset;
-        }
-
-        const headers = new Headers(asset.headers);
-
-        headers.set(
-          "Content-Type",
-          "text/html; charset=UTF-8"
-        );
-
-        headers.set(
-          "Content-Disposition",
-          "inline"
-        );
-
-        headers.set(
-          "Cache-Control",
-          "no-store"
-        );
-
-        return new Response(asset.body, {
-          status: asset.status,
-          headers
-        });
+        return sharePage();
       }
 
       if (url.pathname === "/api/stats") {
